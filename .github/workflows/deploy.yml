@@ -1,0 +1,60 @@
+name: CI & deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      # Errors and warnings fail the build; style hints are reported only.
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Pages is served from the gh-pages branch, so the job needs to push it.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      # Base href follows the repo name, so moving or renaming the repo
+      # doesn't break asset paths. --wasm uses the faster skwasm renderer
+      # and falls back to the JS build in browsers without WasmGC.
+      - run: flutter build web --release --wasm --base-href /${{ github.event.repository.name }}/
+
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: build/web
+          publish_branch: gh-pages
+          commit_message: 'Deploy ${{ github.sha }}'
