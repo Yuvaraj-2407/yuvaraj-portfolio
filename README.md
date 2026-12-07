@@ -1,108 +1,71 @@
-# Yuvaraj S - Portfolio Website 🚀
+# Yuvaraj S · Flutter Developer Portfolio
 
-A stunning, animated portfolio website built with **Flutter Web** showcasing my projects, skills, and experience as a Flutter Developer.
+**Live:** https://yuvaraj-2407.github.io/yuvaraj-portfolio/
+· [Resume (PDF)](web/Yuvaraj_S_Flutter_Developer_Resume.pdf)
+· [LinkedIn](https://www.linkedin.com/in/yuvaraj-flutter/)
 
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+A responsive portfolio built with Flutter Web: projects with short case
+studies, experience, and contact, deployed to GitHub Pages by GitHub Actions
+after tests pass.
 
-## ✨ Features
+<!-- TODO(yuvaraj): add docs/desktop.png and docs/mobile.png screenshots -->
 
-- 🎨 **Modern Dark Theme** with gradient accents
-- 🌟 **Animated Background** with floating particles
-- 📱 **Fully Responsive** - Desktop, Tablet & Mobile
-- ⚡ **Smooth Animations** using flutter_animate
-- 🖱️ **Interactive Cards** with hover effects
-- 📝 **Typewriter Effect** for role titles
-- 🔗 **Social Links** integration
-- 🎯 **Project Showcase** with expandable details
+## Highlights
 
-## 🛠️ Tech Stack
+- **Feature-first structure.** Content, models, UI state and widgets are
+  separate; no file in `lib/` is over about 200 lines (apart from the content file).
+- **Testable state.** Scroll-spy and project filtering live in
+  `PortfolioController` (a `ChangeNotifier`) with unit tests.
+- **Layout tests at 3 widths.** Every section is rendered at 390, 800 and
+  1440 px, so layout overflows fail CI.
+- **Readable without Flutter.** `web/index.html` holds a plain-HTML version of
+  the page, so search engines, link previews and slow phones see real content
+  before the Flutter app loads.
+- **Accessible.** Respects the OS "reduce motion" setting, and buttons and
+  links have screen-reader labels and pointer cursors.
 
-- **Framework:** Flutter 3.47.2
-- **Language:** Dart 3.13.2
-- **Animations:** flutter_animate, animated_text_kit
-- **Fonts:** Google Fonts (Poppins, Inter, Fira Code)
-- **State:** Stateful Widgets
-- **Deployment:** GitHub Pages
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Flutter SDK 3.13+
-- Dart SDK 3.13+
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/Yuvaraj-2407/yuvaraj-portfolio.git
-
-# Navigate to project directory
-cd yuvaraj-portfolio
-
-# Get dependencies
-flutter pub get
-
-# Run locally
-flutter run -d chrome
-```
-
-### Build for Production
-
-```bash
-flutter build web --release
-```
-
-## 📁 Project Structure
+## Structure
 
 ```
 lib/
-├── main.dart                 # App entry point
-├── data/
-│   └── portfolio_data.dart   # All portfolio content
-├── screens/
-│   └── portfolio_screen.dart # Main portfolio screen
-├── theme/
-│   └── app_theme.dart        # Theme configuration
-└── widgets/
-    ├── animated_background.dart
-    ├── animated_card.dart
-    ├── gradient_text.dart
-    ├── section_title.dart
-    └── skill_chip.dart
+├── main.dart
+├── app.dart                         MaterialApp + theme
+├── core/
+│   ├── theme/                       colors, text styles, breakpoints
+│   └── utils/                       links, reduced-motion helpers
+├── data/portfolio_data.dart         all site content
+├── models/                          Project, CaseStudy, Experience, ...
+├── features/portfolio/
+│   ├── portfolio_page.dart          scrolling + scroll-spy
+│   ├── portfolio_controller.dart    nav + filter state
+│   ├── sections/                    hero, about, projects, experience, contact
+│   └── widgets/                     cards, nav bar, case-study dialog, ...
+└── shared/widgets/                  glow card, gradient text, reveal, background
+test/
+├── portfolio_controller_test.dart
+├── portfolio_data_test.dart
+└── layout_test.dart                 every section at 3 screen widths
 ```
 
-## 🎯 Sections
+## Run
 
-1. **Hero** - Animated introduction with typewriter effect
-2. **About** - Skills overview and quick stats
-3. **Projects** - Showcase of all projects with details
-4. **Experience** - Professional timeline
-5. **Contact** - Connect via email, phone, or social links
+```bash
+flutter pub get
+flutter run -d chrome
+flutter test
+```
 
-## 🌐 Live Demo
+## Update content
 
-Visit: [yuvaraj133433-tech.github.io/yuvaraj-portfolio](https://yuvaraj133433-tech.github.io/yuvaraj-portfolio/)
+Everything on the page comes from `lib/data/portfolio_data.dart`. To show a
+store link or screenshots on a project, set `playStoreUrl`, `appStoreUrl` or
+`screenshots` (asset paths under `assets/images/`). To replace the resume,
+overwrite `web/Yuvaraj_S_Flutter_Developer_Resume.pdf`. If you change the
+headline facts, also update the plain-HTML version in `web/index.html`.
 
-## 📝 Customization
+## Deploy
 
-Edit `lib/data/portfolio_data.dart` to update:
-- Personal information
-- Projects list
-- Experience timeline
-- Skills categories
-- Social links
-
-## 📱 Screenshots
-
-| Desktop | Mobile |
-|---------|--------|
-| 🖥️ Full responsive layout | 📱 Touch-friendly interface |
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-Built with 💙 using Flutter by **Yuvaraj S**
+Pushing to `main` runs `flutter analyze` and `flutter test`, then builds and
+deploys to GitHub Pages. Pull requests run the checks only. The base href
+comes from the repository name, so a renamed or moved repo still works (update
+`siteUrl` in `portfolio_data.dart` and the URLs in `web/index.html`).

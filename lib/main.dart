@@ -1,31 +1,13 @@
 import 'package:flutter/material.dart';
-import 'screens/portfolio_screen.dart';
-import 'theme/app_theme.dart';
+import 'package:visibility_detector/visibility_detector.dart';
+
+import 'app.dart';
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
+  // Check visibility often so sections reveal as soon as they scroll in,
+  // instead of up to half a second late.
+  VisibilityDetectorController.instance.updateInterval = const Duration(
+    milliseconds: 60,
+  );
   runApp(const PortfolioApp());
-}
-
-class PortfolioApp extends StatelessWidget {
-  const PortfolioApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Yuvaraj S — Flutter Developer',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: AppTheme.background,
-        colorScheme: const ColorScheme.dark(
-          primary: AppTheme.primary,
-          secondary: AppTheme.secondary,
-          surface: AppTheme.surface,
-        ),
-        useMaterial3: true,
-      ),
-      home: const PortfolioScreen(),
-    );
-  }
 }

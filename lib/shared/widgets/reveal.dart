@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
-/// Fade + slide in once when scrolled into view.
+import '../../core/utils/motion.dart';
+
+/// Fade + slide in once when scrolled into view. Shows the child as-is when
+/// the user prefers reduced motion.
 class Reveal extends StatefulWidget {
   const Reveal({
     super.key,
@@ -24,6 +27,8 @@ class _RevealState extends State<Reveal> {
 
   @override
   Widget build(BuildContext context) {
+    if (reduceMotion(context)) return widget.child;
+
     return VisibilityDetector(
       key: Key('reveal-${widget.key ?? widget.hashCode}'),
       onVisibilityChanged: (info) {
@@ -33,23 +38,20 @@ class _RevealState extends State<Reveal> {
       },
       child: _shown
           ? widget.child
-              .animate()
-              .fadeIn(
-                duration: 650.ms,
-                delay: Duration(milliseconds: widget.delayMs),
-                curve: Curves.easeOutCubic,
-              )
-              .slideY(
-                begin: widget.slideY,
-                end: 0,
-                duration: 650.ms,
-                delay: Duration(milliseconds: widget.delayMs),
-                curve: Curves.easeOutCubic,
-              )
-          : Opacity(
-              opacity: 0,
-              child: widget.child,
-            ),
+                .animate()
+                .fadeIn(
+                  duration: 650.ms,
+                  delay: Duration(milliseconds: widget.delayMs),
+                  curve: Curves.easeOutCubic,
+                )
+                .slideY(
+                  begin: widget.slideY,
+                  end: 0,
+                  duration: 650.ms,
+                  delay: Duration(milliseconds: widget.delayMs),
+                  curve: Curves.easeOutCubic,
+                )
+          : Opacity(opacity: 0, child: widget.child),
     );
   }
 }

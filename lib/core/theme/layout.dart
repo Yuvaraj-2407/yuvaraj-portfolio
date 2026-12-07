@@ -23,12 +23,12 @@ class LayoutBreakpoints {
 
   static EdgeInsets pagePadding(double width) {
     if (width >= medium) {
-      return const EdgeInsets.symmetric(horizontal: 48, vertical: 72);
+      return const EdgeInsets.symmetric(horizontal: 48, vertical: 96);
     }
     if (width >= compact) {
-      return const EdgeInsets.symmetric(horizontal: 28, vertical: 56);
+      return const EdgeInsets.symmetric(horizontal: 28, vertical: 72);
     }
-    return const EdgeInsets.symmetric(horizontal: 20, vertical: 48);
+    return const EdgeInsets.symmetric(horizontal: 20, vertical: 56);
   }
 }
 

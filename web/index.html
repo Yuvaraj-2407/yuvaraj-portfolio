@@ -6,81 +6,118 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="Yuvaraj S - Flutter Developer | Building production mobile applications with Clean Architecture, BLoC, GraphQL, and Firebase">
-  <meta name="keywords" content="Flutter Developer, Mobile App Developer, Yuvaraj S, Flutter, Dart, Android, iOS, Clean Architecture, BLoC">
-  <meta name="author" content="Yuvaraj S">
-  
-  <!-- Open Graph / Social Media -->
-  <meta property="og:title" content="Yuvaraj S - Flutter Developer Portfolio">
-  <meta property="og:description" content="Building beautiful, performant mobile experiences with Flutter">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://yuvaraj-2407.github.io/yuvaraj-portfolio/">
-  
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Yuvaraj S - Flutter Developer">
-  <meta name="twitter:description" content="Building beautiful, performant mobile experiences with Flutter">
-  
-  <!-- Theme Color -->
-  <meta name="theme-color" content="#0A0E21">
-  <meta name="msapplication-navbutton-color" content="#0A0E21">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-  <!-- iOS meta tags & icons -->
+  <title>Yuvaraj S | Flutter Developer · Chennai · Open to remote</title>
+  <meta name="description" content="Yuvaraj S, Flutter Developer with 3+ years shipping production Android and iOS apps (HR, grocery delivery, logistics, e-signature). Clean Architecture, BLoC, GraphQL, Firebase. Open to remote roles.">
+  <meta name="author" content="Yuvaraj S">
+  <link rel="canonical" href="https://yuvaraj-2407.github.io/yuvaraj-portfolio/">
+
+  <!-- Link previews (LinkedIn, WhatsApp, Slack, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yuvaraj S | Flutter Developer">
+  <meta property="og:description" content="3+ years shipping production Flutter apps for Android and iOS. 7 store releases. Open to remote roles.">
+  <meta property="og:url" content="https://yuvaraj-2407.github.io/yuvaraj-portfolio/">
+  <meta property="og:image" content="https://yuvaraj-2407.github.io/yuvaraj-portfolio/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yuvaraj S | Flutter Developer">
+  <meta name="twitter:description" content="3+ years shipping production Flutter apps for Android and iOS. Open to remote roles.">
+  <meta name="twitter:image" content="https://yuvaraj-2407.github.io/yuvaraj-portfolio/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yuvaraj S",
+    "jobTitle": "Flutter Developer",
+    "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN" },
+    "email": "mailto:yuvaraj133433@gmail.com",
+    "url": "https://yuvaraj-2407.github.io/yuvaraj-portfolio/",
+    "sameAs": [
+      "https://www.linkedin.com/in/yuvaraj-flutter/",
+      "https://github.com/yuvaraj133433-tech"
+    ],
+    "knowsAbout": ["Flutter", "Dart", "BLoC", "Clean Architecture", "GraphQL", "Firebase", "Android", "iOS"]
+  }
+  </script>
+
+  <meta name="theme-color" content="#070B14">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Yuvaraj S">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>Yuvaraj S | Flutter Developer Portfolio</title>
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
-  
-  <!-- Preconnect to Google Fonts -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  
+
   <style>
-    /* Loading animation */
-    .loading {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      background: linear-gradient(135deg, #0A0E21 0%, #1A1F3C 50%, #0F1629 100%);
+    /* Plain-HTML version of the page. Shown instantly while Flutter loads,
+       read by search engines and link previews, and kept when JS is off. */
+    html, body { margin: 0; background: #070B14; }
+    #fallback {
+      min-height: 100vh; box-sizing: border-box; padding: 12vh 24px 48px;
+      color: #B4BED0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(124,108,255,.25), transparent 40%),
+                  radial-gradient(circle at 85% 40%, rgba(34,211,238,.15), transparent 45%), #070B14;
     }
-    
-    .loading-spinner {
-      width: 60px;
-      height: 60px;
-      border: 3px solid transparent;
-      border-top-color: #6C63FF;
-      border-right-color: #00D9FF;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-    
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
+    #fallback main { max-width: 720px; margin: 0 auto; }
+    #fallback .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 13px;
+      color: #A7F3D0; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.4); }
+    #fallback h1 { margin: 20px 0 4px; font-size: clamp(36px, 7vw, 56px); line-height: 1.05; color: #F8FAFF; }
+    #fallback .role { margin: 0 0 16px; font-size: 22px; font-weight: 600; color: #22D3EE; }
+    #fallback h2 { margin: 32px 0 8px; font-size: 18px; color: #F8FAFF; }
+    #fallback ul { padding-left: 20px; margin: 0; }
+    #fallback a { color: #22D3EE; }
+    #fallback .links a { margin-right: 16px; }
+    #fallback .loading { margin-top: 32px; font-size: 13px; color: #7A869C; }
   </style>
 </head>
 <body>
-  <div class="loading" id="loading">
-    <div class="loading-spinner"></div>
+  <div id="fallback">
+    <main>
+      <span class="badge">Open to remote · Chennai</span>
+      <h1>Yuvaraj S</h1>
+      <p class="role">Flutter Developer</p>
+      <p>Flutter Developer with 3+ years of experience shipping production apps for Android and iOS, with 7 apps released to the Play Store and App Store across HR, grocery delivery, logistics and e-signature. Clean Architecture, BLoC/Cubit, GraphQL, REST and Firebase.</p>
+      <p class="links">
+        <a href="Yuvaraj_S_Flutter_Developer_Resume.pdf">Download resume (PDF)</a>
+        <a href="https://www.linkedin.com/in/yuvaraj-flutter/">LinkedIn</a>
+        <a href="https://github.com/yuvaraj133433-tech">GitHub</a>
+        <a href="mailto:yuvaraj133433@gmail.com">yuvaraj133433@gmail.com</a>
+      </p>
+      <h2>Selected work</h2>
+      <ul>
+        <li><strong>SkyPeople</strong>: HR and payroll app with ML Kit face verification, geofenced attendance and 4 languages. <a href="https://play.google.com/store/apps/details?id=com.skyiro.people">Google Play</a></li>
+        <li><strong>Vequik</strong>: grocery delivery app with Razorpay, wallet and live order tracking on Google Maps. <a href="https://play.google.com/store/apps/details?id=com.vequik.mobile">Google Play</a> · <a href="https://apps.apple.com/in/app/vequik-shop-nearby/id6825699252">App Store</a></li>
+        <li><strong>VeQuik Pilot</strong>: delivery partner app with real-time location and earnings. <a href="https://play.google.com/store/apps/details?id=com.vequik.rider">Google Play</a></li>
+        <li><strong>SkyKart CMS</strong>: Flutter Web server-driven UI builder that ships home-screen changes without a store release.</li>
+        <li><strong>Sky Paper</strong>: PDF e-signature app with templates, biometrics and deep links. <a href="https://play.google.com/store/apps/details?id=com.skyiro.paper">Google Play</a></li>
+        <li><strong>SkyAuth</strong>: shared sign-in app for all Sky apps with secure sessions and biometric login. <a href="https://play.google.com/store/apps/details?id=com.skyiro.authenticator">Google Play</a></li>
+        <li><strong>SkyChat</strong>: real-time chat client over WebSocket with media and push notifications. <a href="https://play.google.com/store/apps/details?id=com.skyiro.chat">Google Play</a> · <a href="https://apps.apple.com/in/app/skychat-team-chat/id6827887414">App Store</a></li>
+        <li><strong>Vequik Business</strong>: store owner app for catalog, stock, staff and orders. <a href="https://play.google.com/store/apps/details?id=com.vequik.business">Google Play</a></li>
+        <li><strong>SpendRivo</strong> (personal, in development): offline-first spending and AutoPay tracker with an encrypted local ledger and biometric lock.</li>
+      </ul>
+      <h2>Experience</h2>
+      <ul>
+        <li>Flutter Developer, Sennes Technology Solutions (SpyNxt products), Jun 2025 – present</li>
+        <li>Application Developer (Flutter), Navin Electricals, Jun 2024 – May 2025</li>
+        <li>Project Trainee (Flutter), TMI Inputs Pvt Ltd, Sep 2023 – Jun 2024</li>
+      </ul>
+      <noscript><p class="loading">This is the plain version of the site. Turn on JavaScript for the full interactive portfolio.</p></noscript>
+      <p class="loading" id="loading-note">Loading the interactive version…</p>
+    </main>
   </div>
-  
+
   <script>
-    window.addEventListener('flutter-first-frame', function() {
-      document.getElementById('loading').style.display = 'none';
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('fallback');
+      if (el) el.remove();
     });
   </script>
-  
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
